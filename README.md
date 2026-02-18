@@ -1,372 +1,92 @@
-# 🎯 JobMatch AI - Sistema de Análise e Otimização de Candidaturas
+# 🎯 JobMatch AI
 
-Sistema inteligente desenvolvido em **Java Spring Boot** que analisa compatibilidade entre perfis profissionais e vagas de emprego, gerando currículos adaptados automaticamente em PDF.
+Sistema inteligente que usa IA para otimizar o processo de candidatura a vagas — do currículo ao PDF adaptado.
 
-## 🚀 Tecnologias Utilizadas
+## 🤖 O que a IA faz
 
-### Backend
-- **Java 17** - Linguagem de programação
-- **Spring Boot 3.2** - Framework principal
-- **Spring Data JPA** - ORM para acesso ao banco de dados
-- **Hibernate** - Implementação JPA
-- **PostgreSQL** - Banco de dados relacional
-- **Apache PDFBox** - Geração de PDFs profissionais
-- **Lombok** - Redução de boilerplate
-- **SpringDoc OpenAPI** - Documentação Swagger
-- **Maven** - Gerenciador de dependências
+- **Importa o currículo**: envie um PDF e o Gemini extrai automaticamente nome, contatos, experiências, formação, projetos e skills categorizadas por área
+- **Importa a vaga pelo link**: cole uma URL do LinkedIn, Gupy, Catho ou InfoJobs e os dados da vaga são preenchidos automaticamente
+- **Analisa compatibilidade**: compara perfil e vaga com entendimento de contexto, retornando score técnico, comportamental e geral com um parecer sobre pontos fortes e gaps
+- **Gera currículo adaptado**: cria um PDF com o objetivo profissional reescrito pela IA em primeira pessoa, alinhado especificamente àquela vaga
 
-### Frontend
-- **React 18** - Biblioteca JavaScript para UI
-- **React Router** - Roteamento SPA
-- **Axios** - Cliente HTTP para requisições
-- **Vite** - Build tool moderna e rápida
+## 🛠️ Stack
 
-### DevOps
-- **Docker** - Containerização do PostgreSQL
-- **Git** - Controle de versão
+| Camada | Tecnologia |
+|--------|-----------|
+| Backend | Java 21 + Spring Boot 3.2 |
+| Frontend | React 18 + Vite |
+| Banco de dados | PostgreSQL (Docker) |
+| IA | Google Gemini API |
+| Geração de PDF | Apache PDFBox |
+| ORM | Spring Data JPA + Hibernate |
 
----
-
-## 📋 Funcionalidades
-
-### 1. Gestão de Perfis
-- Cadastro completo de informações profissionais
-- Habilidades técnicas categorizadas por área
-- Histórico de experiências profissionais
-- Projetos acadêmicos e pessoais
-
-### 2. Gestão de Vagas
-- Cadastro de oportunidades de emprego
-- Extração automática de requisitos
-- Categorização por nível e modalidade
-
-### 3. Análise de Compatibilidade (O Cérebro 🧠)
-- **Score Técnico**: Compara skills do perfil com requisitos da vaga
-- **Score de Soft Skills**: Analisa competências comportamentais
-- **Score Geral**: Média ponderada (70% técnico + 30% soft skills)
-- **Classificação**: Alta (≥70%), Média (50-70%), Baixa (<50%)
-- Identificação de skills compatíveis e faltantes
-
-### 4. Geração de Currículos
-- PDF profissional no estilo clean
-- Conteúdo adaptado automaticamente para cada vaga
-- Destaque para habilidades relevantes
-- Seções bem estruturadas e legíveis
-
----
-
-## 🛠️ Instalação e Configuração
+## ⚙️ Como rodar
 
 ### Pré-requisitos
-- **Java 17+** - [Download aqui](https://www.oracle.com/java/technologies/downloads/)
-- **Maven 3.8+** - [Download aqui](https://maven.apache.org/download.cgi) (ou use o Maven Wrapper incluído)
-- **Node.js 18+** - [Download aqui](https://nodejs.org/)
-- **Docker** - [Download aqui](https://www.docker.com/get-started)
-- **Git**
+- Java 21+
+- Node.js 18+
+- Docker
+- Chave da [Gemini API](https://aistudio.google.com/)
 
-### 1️⃣ Clonar o Repositório
-```bash
-git clone <URL_DO_SEU_REPO>
-cd JobMatchAI-Spring
-```
-
-### 2️⃣ Configurar o Banco de Dados
-
-**Subir o PostgreSQL com Docker:**
+### 1. Banco de dados
 ```bash
 docker-compose up -d
 ```
 
-Isso vai criar um container PostgreSQL com:
-- **Host**: localhost
-- **Porta**: 5432
-- **Database**: jobmatchai
-- **Usuário**: postgres
-- **Senha**: postgres123
+### 2. Backend
 
-### 3️⃣ Configurar o Backend
-
-**Navegar até a pasta backend:**
+Copie o arquivo de configuração e preencha com suas credenciais:
 ```bash
-cd backend
+cp backend/src/main/resources/application.properties.example \
+   backend/src/main/resources/application.properties
 ```
 
-**Compilar e rodar com Maven:**
 ```bash
-# Usando Maven instalado
-mvn clean install
-mvn spring-boot:run
-
-# OU usando Maven Wrapper (recomendado)
-./mvnw clean install
+cd backend
 ./mvnw spring-boot:run
 ```
 
-A API estará disponível em:
-- **HTTP**: http://localhost:8080
-- **Swagger**: http://localhost:8080/swagger-ui.html
-- **API Docs**: http://localhost:8080/api-docs
+API disponível em `http://localhost:8080`  
+Swagger em `http://localhost:8080/swagger-ui.html`
 
-**Nota**: O Hibernate criará automaticamente as tabelas no banco de dados na primeira execução (spring.jpa.hibernate.ddl-auto=update).
-
-### 4️⃣ Configurar o Frontend
-
-**Navegar até a pasta frontend:**
+### 3. Frontend
 ```bash
-cd ../frontend
-```
-
-**Instalar dependências:**
-```bash
+cd frontend
 npm install
-```
-
-**Rodar o frontend:**
-```bash
 npm run dev
 ```
 
-O frontend estará disponível em: **http://localhost:3000**
+Frontend disponível em `http://localhost:3000`
 
----
-
-## 📖 Como Usar
-
-### 1. Criar seu Perfil
-1. Acesse **Perfis** no menu
-2. Clique em **+ Novo Perfil**
-3. Preencha suas informações pessoais
-4. Adicione suas **habilidades técnicas** (ex: Java, Spring Boot, React, SQL)
-5. Adicione suas **experiências profissionais**
-6. Adicione **projetos** (opcional)
-7. Salve o perfil
-
-### 2. Cadastrar Vagas
-1. Acesse **Vagas** no menu
-2. Clique em **+ Nova Vaga**
-3. Cole a descrição completa da vaga
-4. Preencha os requisitos técnicos
-5. Defina nível (Júnior/Pleno/Sênior) e modelo (Remoto/Híbrido)
-6. Salve a vaga
-
-### 3. Analisar Compatibilidade
-1. Acesse **Análises** no menu
-2. Selecione seu **perfil**
-3. Selecione a **vaga**
-4. Clique em **🎯 Analisar Compatibilidade**
-5. Veja os resultados:
-   - Score geral de compatibilidade
-   - Skills que você tem (✅)
-   - Skills que faltam (⚠️)
-
-### 4. Gerar Currículo Adaptado
-1. Após fazer a análise, clique em **📄 Gerar Currículo Adaptado (PDF)**
-2. O sistema vai gerar um PDF profissional com:
-   - Resumo adaptado para a vaga
-   - Destaque para as skills relevantes
-   - Informações de compatibilidade
-3. O PDF será baixado automaticamente
-
----
-
-## 🧠 Como Funciona o Algoritmo de Matching
-
-### Extração de Skills
-```java
-// O sistema identifica automaticamente tecnologias no texto da vaga
-private static final List<String> KNOWN_TECH_SKILLS = Arrays.asList(
-    "Java", "Spring", "Spring Boot", "React", "PostgreSQL", "Docker", ...
-);
-
-// Usa regex para encontrar cada skill como palavra completa
-for (String skill : KNOWN_TECH_SKILLS) {
-    String pattern = "\\b" + Pattern.quote(skill.toLowerCase()) + "\\b";
-    if (Pattern.matches(pattern, jobDescription)) {
-        extractedSkills.add(skill);
-    }
-}
-```
-
-### Cálculo do Score
-```java
-// Score Técnico
-int matchedCount = (int) jobSkills.stream()
-    .filter(jobSkill -> profileSkills.stream()
-        .anyMatch(profileSkill -> profileSkill.equalsIgnoreCase(jobSkill)))
-    .count();
-
-int technicalScore = (matchedCount / jobSkills.size()) * 100;
-
-// Score Geral (70% técnico + 30% soft skills)
-int overallScore = (int) (technicalScore * 0.7 + softSkillsScore * 0.3);
-```
-
-### Classificação
-- **Alta**: ≥ 70% - Você tem a maioria das skills
-- **Média**: 50-70% - Perfil adequado, algumas skills a desenvolver
-- **Baixa**: < 50% - Muitas skills faltantes, considere estudar antes
-
----
-
-## 📂 Estrutura do Projeto
+## 📂 Estrutura
 
 ```
 JobMatchAI-Spring/
-├── backend/
-│   ├── src/main/java/com/jobmatch/api/
-│   │   ├── controller/           # Endpoints REST
-│   │   │   ├── ProfileController.java
-│   │   │   ├── JobController.java
-│   │   │   └── AnalysisController.java
-│   │   ├── service/              # Lógica de negócio
-│   │   │   ├── ProfileService.java
-│   │   │   ├── JobService.java
-│   │   │   ├── AnalysisService.java
-│   │   │   ├── MatchingService.java
-│   │   │   └── PdfGeneratorService.java
-│   │   ├── model/                # Entidades JPA
-│   │   │   ├── Profile.java
-│   │   │   ├── Job.java
-│   │   │   ├── MatchResult.java
-│   │   │   ├── Skill.java
-│   │   │   ├── WorkExperience.java
-│   │   │   └── Project.java
-│   │   ├── repository/           # Repositórios JPA
-│   │   │   ├── ProfileRepository.java
-│   │   │   ├── JobRepository.java
-│   │   │   └── MatchResultRepository.java
-│   │   ├── dto/                  # Data Transfer Objects
-│   │   │   ├── ProfileDTO.java
-│   │   │   ├── JobDTO.java
-│   │   │   └── MatchDTO.java
-│   │   └── JobMatchApiApplication.java
-│   ├── src/main/resources/
-│   │   └── application.properties
-│   └── pom.xml                   # Maven dependencies
-│
-├── frontend/
-│   ├── src/
-│   │   ├── pages/                # Páginas React
-│   │   ├── services/             # API client
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── package.json
-│   └── vite.config.js
-│
-└── docker-compose.yml            # PostgreSQL container
+├── backend/src/main/java/com/jobmatch/api/
+│   ├── controller/        # Endpoints REST
+│   ├── service/           # Lógica de negócio + integrações Gemini
+│   ├── model/             # Entidades JPA
+│   ├── dto/               # Data Transfer Objects
+│   └── repository/        # Repositórios JPA
+├── frontend/src/
+│   ├── pages/             # Páginas React
+│   ├── components/        # Componentes reutilizáveis
+│   └── services/          # Cliente HTTP (Axios)
+└── docker-compose.yml
 ```
 
----
+## 🔧 Variáveis de configuração
 
-## 🔧 Comandos Úteis
-
-### Backend (Maven)
-```bash
-# Compilar o projeto
-mvn clean compile
-
-# Executar testes
-mvn test
-
-# Gerar o JAR
-mvn clean package
-
-# Rodar a aplicação
-mvn spring-boot:run
-
-# Limpar build
-mvn clean
+```properties
+spring.datasource.url=
+spring.datasource.username=
+spring.datasource.password=
+gemini.api.key=
+gemini.rate-limit.daily=1000
+gemini.rate-limit.file=gemini_usage.txt
 ```
-
-### Frontend
-```bash
-# Instalar dependências
-npm install
-
-# Rodar em modo desenvolvimento
-npm run dev
-
-# Build para produção
-npm run build
-
-# Preview da build
-npm run preview
-```
-
-### Docker
-```bash
-# Subir containers
-docker-compose up -d
-
-# Ver logs
-docker-compose logs -f
-
-# Parar containers
-docker-compose down
-
-# Resetar volumes (apaga dados)
-docker-compose down -v
-```
-
----
-
-## 🎨 Exemplos de Uso em Entrevista
-
-### Como Apresentar o Projeto
-
-**"Desenvolvi o JobMatch AI, uma aplicação completa em Java Spring Boot que resolve um problema real: otimizar o processo de candidatura a vagas."**
-
-**Principais pontos técnicos:**
-1. **Backend robusto** com Spring Boot 3, implementando arquitetura em camadas
-2. **Algoritmo inteligente** de matching que compara skills do perfil com requisitos da vaga
-3. **Geração automática de PDFs** profissionais usando Apache PDFBox
-4. **API RESTful** documentada com Swagger/SpringDoc
-5. **Frontend moderno** em React com rotas e integração completa
-6. **Banco PostgreSQL** com Spring Data JPA e Hibernate
-7. **Docker** para facilitar deploy e desenvolvimento
-
-**Diferenciais:**
-- Não é apenas um CRUD simples
-- Resolve um problema real de forma inteligente
-- Código organizado e profissional seguindo padrões Spring
-- Stack atual e demandada no mercado (Java + Spring + React)
-
----
-
-## 🚀 Próximas Melhorias Possíveis
-
-- [ ] Autenticação JWT com Spring Security
-- [ ] Deploy na nuvem (AWS/Azure/Google Cloud)
-- [ ] API de IA para resumir vagas automaticamente
-- [ ] Integração com LinkedIn para importar perfil
-- [ ] Dashboard com gráficos de análises
-- [ ] Sistema de notificações
-- [ ] Export para Word (.docx)
-- [ ] Testes unitários (JUnit 5 + Mockito)
-- [ ] CI/CD com GitHub Actions
-- [ ] Cache com Redis
-
----
-
-## 📝 Licença
-
-Este projeto foi desenvolvido para fins educacionais e de portfólio.
-
----
 
 ## 👨‍💻 Autor
 
-**João Ricardo Uzeloto Silva**
-- Email: joaoricardouzelotosilva@gmail.com
-- LinkedIn: [João Uzeloto](https://linkedin.com/in/joaouzeloto)
-- GitHub: [joaouzeloto](https://github.com/joaouzeloto)
-
----
-
-## 🤝 Contribuições
-
-Contribuições são bem-vindas! Sinta-se à vontade para abrir issues e pull requests.
-
----
-
-**⭐ Se este projeto te ajudou, considere dar uma estrela no GitHub!**
+**João Ricardo Uzeloto Silva**  
+[LinkedIn](https://linkedin.com/in/joaouzeloto) · [GitHub](https://github.com/joaouzeloto) · joaoricardouzelotosilva@gmail.com
